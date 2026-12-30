@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1년 뒤의 나에게</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu&family=Gamja+Flower&family=Hi+Melody&family=Nanum+Brush+Script&family=Nanum+Pen+Script&family=Poor+Story&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>1년 뒤의 나에게</h1>
+  <p>오늘의 마음을 편지지에 담아 이미지로 간직하세요</p>
+</header>
+
+<main>
+  <section class="panel">
+    <fieldset>
+      <legend>편지지</legend>
+      <div id="papers" class="options"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>글씨체</legend>
+      <div id="fonts" class="options"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>글씨 색</legend>
+      <div id="colors" class="options">
+        <label class="custom" title="직접 고르기">직접
+          <input type="color" id="customColor" value="#3b2f2f">
+        </label>
+      </div>
+    </fieldset>
+
+    <label class="field">To.
+      <input type="text" id="to" maxlength="30" placeholder="1년 뒤의 나">
+    </label>
+    <label class="field">편지 내용
+      <textarea id="body" rows="10" placeholder="안녕, 1년 뒤의 나야."></textarea>
+    </label>
+    <label class="field">From.
+      <input type="text" id="from" maxlength="30" placeholder="오늘의 나">
+    </label>
+    <label class="check"><input type="checkbox" id="showDate" checked> 오늘 날짜 넣기</label>
+
+    <button type="button" id="save">이미지로 저장</button>
+    <p class="hint">작성 중인 내용은 이 브라우저에만 임시 저장되며 서버로 전송되지 않습니다.</p>
+  </section>
+
+  <section class="preview">
+    <canvas id="letter" width="1080" height="1528" aria-label="편지 미리보기"></canvas>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

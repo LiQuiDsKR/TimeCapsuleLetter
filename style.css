@@ -1,0 +1,92 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px 16px 48px;
+  background: #f6f1ea;
+  color: #4a3f3a;
+  font-family: "Gaegu", sans-serif;
+  font-size: 18px;
+}
+
+header { text-align: center; margin-bottom: 20px; }
+header h1 { margin: 0; font-size: 36px; font-weight: 400; }
+header p { margin: 4px 0 0; }
+
+main {
+  display: grid;
+  grid-template-columns: minmax(280px, 400px) minmax(0, 560px);
+  gap: 24px;
+  justify-content: center;
+  align-items: start;
+}
+
+.panel {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 20px rgba(80, 60, 40, 0.08);
+}
+
+fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+legend { padding: 0; margin-bottom: 6px; }
+.options { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.options button {
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 2px solid #e5ddd3;
+  border-radius: 10px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.options button[aria-pressed="true"] { border-color: #a0705a; background: #fbf4ee; }
+
+#papers button { flex: 1; padding: 6px; }
+#papers canvas { display: block; width: 100%; border-radius: 6px; margin-bottom: 2px; }
+#fonts button { font-size: 21px; }
+
+#colors button { width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px #d8cfc4; }
+#colors button[aria-pressed="true"] { box-shadow: 0 0 0 3px #a0705a; }
+
+.custom { display: flex; align-items: center; gap: 4px; }
+.custom input { width: 36px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; }
+
+.field { display: block; margin-bottom: 10px; }
+.field input, .field textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  font: inherit;
+  color: inherit;
+  border: 2px solid #e5ddd3;
+  border-radius: 10px;
+  resize: vertical;
+}
+
+.check { display: block; margin-bottom: 12px; }
+
+#save {
+  width: 100%;
+  padding: 12px;
+  font: inherit;
+  font-size: 21px;
+  color: #fff;
+  background: #a0705a;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+#save:disabled { opacity: 0.6; }
+
+.hint { margin: 8px 0 0; font-size: 15px; color: #8a7d74; }
+
+.preview { position: sticky; top: 16px; }
+#letter { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 8px 30px rgba(80, 60, 40, 0.18); }
+
+@media (max-width: 760px) {
+  main { grid-template-columns: minmax(0, 1fr); }
+  .preview { position: static; }
+}
